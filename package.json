@@ -1,0 +1,47 @@
+{
+  "name": "shubh-lakshmi-properties",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"nodemon server/server.js\"",
+    "build": "vite build",
+    "start": "node server/server.js",
+    "test": "node --test",
+    "check": "npm run build && npm test",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "compression": "^1.8.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-async-errors": "^3.1.1",
+    "express-rate-limit": "^8.2.0",
+    "helmet": "^8.1.0",
+    "mongoose": "^9.13.6",
+    "multer": "^2.0.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.5",
+    "sharp": "^0.35.6",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "concurrently": "^9.2.1",
+    "mongodb-memory-server": "^10.2.1",
+    "nodemon": "^3.1.10",
+    "vite": "^7.2.2"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "esbuild@0.28.2": true,
+    "mongodb-memory-server@10.4.3": true
+  }
+}

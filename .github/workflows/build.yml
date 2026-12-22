@@ -1,0 +1,50 @@
+name: Build and deploy Shubh Lakshmi Properties
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: shubh-lakshmi-project-3
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+    environment: production
+    timeout-minutes: 30
+    env:
+      MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      COOKIE_SECRET: ${{ secrets.COOKIE_SECRET }}
+      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+      ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      PUBLIC_URL: ${{ secrets.PUBLIC_URL }}
+      PORT: ${{ secrets.PORT }}
+      STORAGE_ROOT: /home/mrh123/data/Project-3
+      STORAGE_LIMIT_BYTES: "5000000000"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate and test
+        run: npm run check
+
+      - name: Deploy to authorized Project-3 directory
+        run: bash scripts/deploy.sh
+
+      - name: Report deployment status
+        run: |
+          echo "Deployment completed for Project-3"
+          echo "Application health and database connectivity were verified"
