@@ -7,7 +7,7 @@ dotenv.config();
 
 export const config = {
   nodeEnv: process.env.NODE_ENV || "development",
-  port: Number(process.env.PORT || 3000),
+  port: Number(process.env.PORT || 3001),
   mongoUri: process.env.MONGODB_URI || "",
   publicUrl: process.env.PUBLIC_URL || "http://localhost:3000",
   cookieSecret: process.env.COOKIE_SECRET || "development-only-cookie-secret",

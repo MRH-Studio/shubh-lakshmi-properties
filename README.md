@@ -96,7 +96,7 @@ Create a GitHub environment named `production` and add:
 - `ADMIN_EMAIL`
 - `ADMIN_PASSWORD`
 - `PUBLIC_URL`
-- `PORT` (optional; defaults to `3000`)
+- `PORT` (optional; defaults to `3001`)
 
 The workflow passes these secrets to the self-hosted runner and writes
 `/home/mrh123/data/Project-3/config/.env` with mode `600`. The workflow does

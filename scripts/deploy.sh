@@ -33,7 +33,7 @@ test -f "${ENV_FILE}" || {
   fi
   {
     printf 'NODE_ENV=production\n'
-    printf 'PORT=%s\n' "${PORT:-3000}"
+    printf 'PORT=%s\n' "${PORT:-3001}"
     printf 'PUBLIC_URL=%s\n' "${PUBLIC_URL}"
     printf 'MONGODB_URI=%s\n' "${MONGODB_URI}"
     printf 'COOKIE_SECRET=%s\n' "${COOKIE_SECRET}"
@@ -74,7 +74,7 @@ find "${DEPLOY_ROOT}/temp" -type f -mtime +1 -delete
 node "${PM2_BIN}" startOrReload "${APP_DIR}/ecosystem.config.cjs" --update-env
 
 PORT_VALUE="$(
-  node -e "require('dotenv').config({path:'${ENV_FILE}'}); process.stdout.write(process.env.PORT || '3000')"
+  node -e "require('dotenv').config({path:'${ENV_FILE}'}); process.stdout.write(process.env.PORT || '3001')"
 )"
 
 curl --fail --retry 12 --retry-delay 5 --retry-all-errors \
