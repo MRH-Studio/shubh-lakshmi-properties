@@ -26,7 +26,6 @@
     "helmet": "^8.1.0",
     "mongoose": "^9.13.6",
     "multer": "^2.0.2",
-    "pm2": "^7.1.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.5",

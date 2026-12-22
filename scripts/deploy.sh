@@ -24,6 +24,10 @@ command -v tar >/dev/null 2>&1 || {
   echo "tar is required on the self-hosted runner" >&2
   exit 1
 }
+command -v docker >/dev/null 2>&1 || {
+  echo "docker is required on the self-hosted runner" >&2
+  exit 1
+}
 test -f "${ENV_FILE}" || {
   if [[ -z "${MONGODB_URI:-}" || -z "${COOKIE_SECRET:-}" ||
         -z "${SESSION_SECRET:-}" || -z "${PUBLIC_URL:-}" ||
@@ -58,20 +62,31 @@ tar \
   --exclude='./.env' \
   -cf - . | tar -xf - -C "${APP_DIR}"
 
-mkdir -p "${APP_DIR}/dist"
-tar -C dist -cf - . | tar -xf - -C "${APP_DIR}/dist"
-npm ci --omit=dev --prefix "${APP_DIR}"
-
-PM2_BIN="${APP_DIR}/node_modules/pm2/bin/pm2"
-test -f "${PM2_BIN}" || {
-  echo "Project-local pm2 binary is missing" >&2
-  exit 1
-}
-
 bash "${APP_DIR}/scripts/rotate-logs.sh"
 find "${DEPLOY_ROOT}/temp" -type f -mtime +1 -delete
 
-node "${PM2_BIN}" startOrReload "${APP_DIR}/ecosystem.config.cjs" --update-env
+IMAGE_NAME="shubh-lakshmi-properties"
+IMAGE_TAG="${IMAGE_NAME}:${GITHUB_SHA:-latest}"
+CONTAINER_NAME="shubh-lakshmi-properties"
+
+docker build --pull --tag "${IMAGE_TAG}" "${APP_DIR}"
+docker image tag "${IMAGE_TAG}" "${IMAGE_NAME}:latest"
+
+docker rm -f "${CONTAINER_NAME}" >/dev/null 2>&1 || true
+docker run -d \
+  --name "${CONTAINER_NAME}" \
+  --restart unless-stopped \
+  --init \
+  --read-only \
+  --user "$(id -u):$(id -g)" \
+  --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+  --mount "type=bind,source=${DEPLOY_ROOT},target=/data/Project-3,bind-propagation=rprivate" \
+  --env-file "${ENV_FILE}" \
+  --env "ENV_FILE=/data/Project-3/config/.env" \
+  --env "STORAGE_ROOT=/data/Project-3" \
+  --env "NODE_ENV=production" \
+  --publish "127.0.0.1:${PORT:-3001}:${PORT:-3001}" \
+  "${IMAGE_TAG}"
 
 PORT_VALUE="$(
   node -e "require('dotenv').config({path:'${ENV_FILE}',quiet:true}); process.stdout.write(process.env.PORT || '3001')"
@@ -87,4 +102,7 @@ curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
 curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
   "http://127.0.0.1:${PORT_VALUE}/api/health/db"
 
-node "${APP_DIR}/scripts/storage-check.js"
+docker exec \
+  --env "STORAGE_ROOT=/data/Project-3" \
+  --env "ENV_FILE=/data/Project-3/config/.env" \
+  "${CONTAINER_NAME}" node scripts/storage-check.js

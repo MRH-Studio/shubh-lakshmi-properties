@@ -8,6 +8,7 @@ form-based administrator panel, local image storage, and self-hosted deployment.
 - React + Vite frontend
 - Express API
 - MongoDB + Mongoose
+- Docker container deployment
 - Local image storage under `/home/mrh123/data/Project-3`
 - Signed, server-side sessions with bcrypt password hashing
 - Application-level 5,000,000,000-byte storage enforcement
@@ -82,9 +83,17 @@ tests, builds, deploys to `/home/mrh123/data/Project-3/app`, preserves uploads,
 configuration, logs and temporary data, then checks application and database
 health.
 
-The runner requires `tar`, Node.js 24, and access to the authorized directory.
-PM2 is installed locally from `package.json`; no global runner installation is
-required.
+The runner requires Docker, `tar`, Node.js 24, and access to the authorized
+directory. The application runs in a dedicated Docker container named
+`shubh-lakshmi-properties`, published only on `127.0.0.1:3001`.
+
+The container mounts only `/home/mrh123/data/Project-3` at
+`/data/Project-3`. It does not expose the Docker socket and does not run with
+privileged mode.
+
+The workflow first removes only the previous `slp-app` PM2 process so that the
+old deployment cannot keep port 3001 occupied. PM2 is not used by the new
+Docker deployment.
 
 ### Required GitHub environment secrets
 

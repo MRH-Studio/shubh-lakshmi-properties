@@ -41,6 +41,9 @@ jobs:
       - name: Validate and test
         run: npm run check
 
+      - name: Stop previous PM2 deployment
+        run: bash scripts/stop-old-pm2.sh
+
       - name: Verify requested port is available
         run: |
           node -e "const net=require('node:net');const s=net.createServer();s.once('error',e=>{console.error(e.message);process.exit(1)});s.listen(Number(process.env.PORT),'0.0.0.0',()=>{console.log('Port '+process.env.PORT+' is available');s.close()})"
