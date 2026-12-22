@@ -97,10 +97,20 @@ if [[ ! "${PORT_VALUE}" =~ ^[0-9]+$ ]]; then
   exit 1
 fi
 
-curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
-  "http://127.0.0.1:${PORT_VALUE}/api/health"
-curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
-  "http://127.0.0.1:${PORT_VALUE}/api/health/db"
+if ! curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
+  "http://127.0.0.1:${PORT_VALUE}/api/health"; then
+  echo "Application health check failed" >&2
+  docker logs --tail 120 "${CONTAINER_NAME}" >&2 || true
+  docker inspect "${CONTAINER_NAME}" >&2 || true
+  exit 1
+fi
+
+if ! curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
+  "http://127.0.0.1:${PORT_VALUE}/api/health/db"; then
+  echo "Database health check failed" >&2
+  docker logs --tail 120 "${CONTAINER_NAME}" >&2 || true
+  exit 1
+fi
 
 docker exec \
   --env "STORAGE_ROOT=/data/Project-3" \
