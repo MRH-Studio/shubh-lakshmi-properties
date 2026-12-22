@@ -11,6 +11,8 @@ import { config } from "./config.js";
 import { Admin, Settings } from "./models.js";
 import { StorageManager } from "./storage.js";
 
+process.env.MONGOMS_START_TIMEOUT = "60000";
+
 function cookiesFrom(response) {
   return (response.headers.getSetCookie?.() || [])
     .map((cookie) => cookie.split(";")[0])
