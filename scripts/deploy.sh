@@ -77,9 +77,9 @@ PORT_VALUE="$(
   node -e "require('dotenv').config({path:'${ENV_FILE}'}); process.stdout.write(process.env.PORT || '3001')"
 )"
 
-curl --fail --retry 12 --retry-delay 5 --retry-all-errors \
+curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
   "http://127.0.0.1:${PORT_VALUE}/api/health"
-curl --fail --retry 12 --retry-delay 5 --retry-all-errors \
+curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
   "http://127.0.0.1:${PORT_VALUE}/api/health/db"
 
 node "${APP_DIR}/scripts/storage-check.js"
