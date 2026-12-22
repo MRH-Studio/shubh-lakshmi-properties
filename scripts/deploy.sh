@@ -24,11 +24,6 @@ command -v tar >/dev/null 2>&1 || {
   echo "tar is required on the self-hosted runner" >&2
   exit 1
 }
-command -v pm2 >/dev/null 2>&1 || {
-  echo "pm2 is required on the self-hosted runner" >&2
-  exit 1
-}
-
 test -f "${ENV_FILE}" || {
   if [[ -z "${MONGODB_URI:-}" || -z "${COOKIE_SECRET:-}" ||
         -z "${SESSION_SECRET:-}" || -z "${PUBLIC_URL:-}" ||
@@ -67,10 +62,16 @@ mkdir -p "${APP_DIR}/dist"
 tar -C dist -cf - . | tar -xf - -C "${APP_DIR}/dist"
 npm ci --omit=dev --prefix "${APP_DIR}"
 
+PM2_BIN="${APP_DIR}/node_modules/pm2/bin/pm2"
+test -f "${PM2_BIN}" || {
+  echo "Project-local pm2 binary is missing" >&2
+  exit 1
+}
+
 bash "${APP_DIR}/scripts/rotate-logs.sh"
 find "${DEPLOY_ROOT}/temp" -type f -mtime +1 -delete
 
-pm2 startOrReload "${APP_DIR}/ecosystem.config.cjs" --update-env
+node "${PM2_BIN}" startOrReload "${APP_DIR}/ecosystem.config.cjs" --update-env
 
 PORT_VALUE="$(
   node -e "require('dotenv').config({path:'${ENV_FILE}'}); process.stdout.write(process.env.PORT || '3000')"

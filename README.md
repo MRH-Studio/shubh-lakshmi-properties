@@ -82,9 +82,9 @@ tests, builds, deploys to `/home/mrh123/data/Project-3/app`, preserves uploads,
 configuration, logs and temporary data, then checks application and database
 health.
 
-The runner requires `tar`, `pm2`, Node.js 24, and access to the authorized
-directory. The workflow does not require GitHub secrets because production
-configuration is stored in the protected server file.
+The runner requires `tar`, Node.js 24, and access to the authorized directory.
+PM2 is installed locally from `package.json`; no global runner installation is
+required.
 
 ### Required GitHub environment secrets
 
