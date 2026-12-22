@@ -6,33 +6,45 @@ APP_DIR="${DEPLOY_ROOT}/app"
 CONFIG_DIR="${DEPLOY_ROOT}/config"
 ENV_FILE="${CONFIG_DIR}/.env"
 
+mkdir -p "${APP_DIR}" "${CONFIG_DIR}" "${DEPLOY_ROOT}/uploads/properties" \
+  "${DEPLOY_ROOT}/uploads/branding" "${DEPLOY_ROOT}/uploads/content" \
+  "${DEPLOY_ROOT}/temp" "${DEPLOY_ROOT}/logs"
+
+if [[ "${CREATE_ONLY:-0}" == "1" ]]; then
+  echo "Project-3 directory and subdirectories created"
+  exit 0
+fi
+
 if [[ "${DEPLOY_ROOT}" != "/home/mrh123/data/Project-3" ]]; then
   echo "Refusing deployment outside authorized directory" >&2
   exit 1
 fi
 
-command -v rsync >/dev/null 2>&1 || {
-  echo "rsync is required on the self-hosted runner" >&2
+command -v tar >/dev/null 2>&1 || {
+  echo "tar is required on the self-hosted runner" >&2
   exit 1
 }
 command -v pm2 >/dev/null 2>&1 || {
   echo "pm2 is required on the self-hosted runner" >&2
   exit 1
 }
+
 test -f "${ENV_FILE}" || {
-  if [[ -z "${MONGODB_URI:-}" || -z "${COOKIE_SECRET:-}" || -z "${SESSION_SECRET:-}" ]]; then
+  if [[ -z "${MONGODB_URI:-}" || -z "${COOKIE_SECRET:-}" ||
+        -z "${SESSION_SECRET:-}" || -z "${PUBLIC_URL:-}" ||
+        -z "${ADMIN_EMAIL:-}" || -z "${ADMIN_PASSWORD:-}" ]]; then
     echo "Production configuration is missing and required GitHub secrets were not supplied" >&2
     exit 1
   fi
   {
     printf 'NODE_ENV=production\n'
     printf 'PORT=%s\n' "${PORT:-3000}"
-    printf 'PUBLIC_URL=%s\n' "${PUBLIC_URL:-}"
+    printf 'PUBLIC_URL=%s\n' "${PUBLIC_URL}"
     printf 'MONGODB_URI=%s\n' "${MONGODB_URI}"
     printf 'COOKIE_SECRET=%s\n' "${COOKIE_SECRET}"
     printf 'SESSION_SECRET=%s\n' "${SESSION_SECRET}"
-    printf 'ADMIN_EMAIL=%s\n' "${ADMIN_EMAIL:-}"
-    printf 'ADMIN_PASSWORD=%s\n' "${ADMIN_PASSWORD:-}"
+    printf 'ADMIN_EMAIL=%s\n' "${ADMIN_EMAIL}"
+    printf 'ADMIN_PASSWORD=%s\n' "${ADMIN_PASSWORD}"
     printf 'STORAGE_ROOT=%s\n' "${STORAGE_ROOT:-/home/mrh123/data/Project-3}"
     printf 'STORAGE_LIMIT_BYTES=%s\n' "${STORAGE_LIMIT_BYTES:-5000000000}"
     printf 'ENV_FILE=%s\n' "${ENV_FILE}"
@@ -40,22 +52,19 @@ test -f "${ENV_FILE}" || {
   chmod 600 "${ENV_FILE}"
 }
 
-mkdir -p "${APP_DIR}" "${CONFIG_DIR}" "${DEPLOY_ROOT}/uploads/properties" \
-  "${DEPLOY_ROOT}/uploads/branding" "${DEPLOY_ROOT}/uploads/content" \
-  "${DEPLOY_ROOT}/temp" "${DEPLOY_ROOT}/logs"
+tar \
+  --exclude='./.git' \
+  --exclude='./node_modules' \
+  --exclude='./dist' \
+  --exclude='./uploads' \
+  --exclude='./temp' \
+  --exclude='./config' \
+  --exclude='./logs' \
+  --exclude='./.env' \
+  -cf - . | tar -xf - -C "${APP_DIR}"
 
-rsync -a --delete \
-  --exclude '.git/' \
-  --exclude 'node_modules/' \
-  --exclude 'dist/' \
-  --exclude 'uploads/' \
-  --exclude 'temp/' \
-  --exclude 'config/' \
-  --exclude 'logs/' \
-  --exclude '.env' \
-  ./ "${APP_DIR}/"
-
-rsync -a --delete dist/ "${APP_DIR}/dist/"
+mkdir -p "${APP_DIR}/dist"
+tar -C dist -cf - . | tar -xf - -C "${APP_DIR}/dist"
 npm ci --omit=dev --prefix "${APP_DIR}"
 
 bash "${APP_DIR}/scripts/rotate-logs.sh"

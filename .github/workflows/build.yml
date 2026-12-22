@@ -41,6 +41,9 @@ jobs:
       - name: Validate and test
         run: npm run check
 
+      - name: Create Project-3 directory
+        run: CREATE_ONLY=1 bash scripts/deploy.sh
+
       - name: Deploy to authorized Project-3 directory
         run: bash scripts/deploy.sh
 

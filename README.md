@@ -82,7 +82,7 @@ tests, builds, deploys to `/home/mrh123/data/Project-3/app`, preserves uploads,
 configuration, logs and temporary data, then checks application and database
 health.
 
-The runner requires `rsync`, `pm2`, Node.js 24, and access to the authorized
+The runner requires `tar`, `pm2`, Node.js 24, and access to the authorized
 directory. The workflow does not require GitHub secrets because production
 configuration is stored in the protected server file.
 
