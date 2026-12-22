@@ -74,8 +74,13 @@ find "${DEPLOY_ROOT}/temp" -type f -mtime +1 -delete
 node "${PM2_BIN}" startOrReload "${APP_DIR}/ecosystem.config.cjs" --update-env
 
 PORT_VALUE="$(
-  node -e "require('dotenv').config({path:'${ENV_FILE}'}); process.stdout.write(process.env.PORT || '3001')"
+  node -e "require('dotenv').config({path:'${ENV_FILE}',quiet:true}); process.stdout.write(process.env.PORT || '3001')"
 )"
+
+if [[ ! "${PORT_VALUE}" =~ ^[0-9]+$ ]]; then
+  echo "Invalid application port: ${PORT_VALUE}" >&2
+  exit 1
+fi
 
 curl --fail --retry 12 --retry-delay 5 --retry-connrefused \
   "http://127.0.0.1:${PORT_VALUE}/api/health"
