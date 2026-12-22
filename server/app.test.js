@@ -7,6 +7,7 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import { createApp } from "./app.js";
+import { config } from "./config.js";
 import { Admin, Settings } from "./models.js";
 import { StorageManager } from "./storage.js";
 
@@ -58,7 +59,7 @@ test("admin authentication and public settings API", async (t) => {
       "Content-Type": "application/json",
       "X-CSRF-Token": csrf,
       Cookie: csrfCookies,
-      Origin: "http://localhost:3000"
+      Origin: new URL(config.publicUrl).origin
     },
     body: JSON.stringify({
       email: "admin@example.test",
@@ -85,7 +86,7 @@ test("admin authentication and public settings API", async (t) => {
     headers: {
       "X-CSRF-Token": csrf,
       Cookie: `${csrfCookies}; ${sessionCookies}`,
-      Origin: "http://localhost:3000"
+      Origin: new URL(config.publicUrl).origin
     },
     body: form
   });
