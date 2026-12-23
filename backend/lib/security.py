@@ -13,6 +13,7 @@ import hashlib
 import hmac
 import os
 import secrets
+import math
 from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException, Request, Response
@@ -151,12 +152,29 @@ async def _rl_doc(key: str) -> dict | None:
 
 
 async def rate_limit_gate(key: str) -> None:
-    """Raise 429 if this key is currently locked out."""
+    """Block login only while an active lockout exists."""
     doc = await _rl_doc(key)
-    if doc and doc.get("lockedUntil"):
-        remaining = int((doc["lockedUntil"] - _now()).total_seconds() // 60) + 1
-        raise HTTPException(status_code=429, detail=f"Too many attempts — try again in ~{remaining} minute(s)")
 
+    if not doc or not doc.get("lockedUntil"):
+        return
+
+    now = _now()
+    locked_until = doc["lockedUntil"]
+
+    if locked_until <= now:
+        await db.rate_limits.delete_one({
+            "key": key,
+            "lockedUntil": {"$lte": now}
+        })
+        return
+
+    remaining_seconds = (locked_until - now).total_seconds()
+    remaining = max(1, math.ceil(remaining_seconds / 60))
+
+    raise HTTPException(
+        status_code=429,
+        detail=f"Too many attempts — try again in ~{remaining} minute(s)"
+    )
 
 async def rate_limit_record_failure(key: str, limit: int, window_s: int, lockout_s: int) -> None:
     now = _now()
