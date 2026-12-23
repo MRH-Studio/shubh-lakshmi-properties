@@ -6,7 +6,9 @@
 FROM node:20-alpine AS frontend
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/yarn.lock ./
-RUN yarn install --frozen-lockfile --network-concurrency 2 && yarn cache clean
+RUN sed -i 's|https://registry.yarnpkg.com|https://registry.npmjs.org|g' yarn.lock \
+    && yarn config set registry https://registry.npmjs.org \
+    && yarn install --frozen-lockfile --network-concurrency 2 --network-timeout 300000
 COPY frontend/ ./
 RUN yarn typecheck && yarn build
 
