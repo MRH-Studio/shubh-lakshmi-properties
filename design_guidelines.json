@@ -1,0 +1,449 @@
+{
+  "theme": "light",
+  "archetype": "LUXURY_HERITAGE_REAL_ESTATE",
+  "brand": {
+    "name": "Shubh Lakshmi Properties",
+    "tagline": "Your trusted partner in finding the perfect property. Bringing prosperity and success to your real estate journey.",
+    "hero_headline": "Find Your Dream Property",
+    "hero_subtitle": "Bringing prosperity and success to your real estate journey with trusted properties across the globe",
+    "logo_symbol": "Sacred Golden Lotus / Auspicious Heritage Real Estate Emblem",
+    "logo_image_url": "https://images.unsplash.com/photo-1616263149842-0277b1c927a8?auto=format&fit=crop&w=400&q=80",
+    "whatsapp_group_url": "https://chat.whatsapp.com/GQWe0iAAVHN74BXEpDPC48",
+    "whatsapp_number": "+91 98765 43210",
+    "phone_main": "+91 98765 43210",
+    "phone_emergency": "+91 98765 43211",
+    "email": "contact@shubhlakshmiproperties.com",
+    "service_area": "Delhi NCR, Gurugram, Noida, Vrindavan, Dehradun & Pan-India",
+    "address": "Shubh Lakshmi Tower, Sector 48, Golf Course Extension Road, Gurugram, Haryana 122018",
+    "currency": "INR (₹ Lakhs / ₹ Crores & exact formatted amounts)"
+  },
+  "typography": {
+    "font_heading": "'Playfair Display Variable', serif",
+    "font_body": "'Manrope Variable', sans-serif",
+    "font_mono": "'JetBrains Mono Variable', monospace",
+    "import_statements": [
+      "@import \"@fontsource-variable/playfair-display\";",
+      "@import \"@fontsource-variable/manrope\";",
+      "@import \"@fontsource-variable/jetbrains-mono\";"
+    ],
+    "scale_px": {
+      "display": 56,
+      "h1": 44,
+      "h2": 32,
+      "h3": 22,
+      "h4": 18,
+      "body": 16,
+      "caption": 14
+    },
+    "letter_spacing": {
+      "display": "tracking-tight",
+      "heading": "tracking-tight",
+      "overline": "tracking-[0.2em] uppercase font-semibold text-xs",
+      "body": "tracking-normal"
+    },
+    "rules": [
+      "Never use Inter or generic sans for headings — Headings strictly use Playfair Display serif.",
+      "Body text uses Manrope for crystal-clear readability across dense property specs.",
+      "Price tags and metrics use bold Manrope or JetBrains Mono for clean tabular alignment with Indian rupee formatting (₹).",
+      "Overlines use uppercase tracking-[0.2em] with gold or maroon tint."
+    ]
+  },
+  "colors": {
+    "primary_maroon": "#8B0000",
+    "primary_maroon_dark": "#5A0000",
+    "primary_maroon_light": "#A31A1A",
+    "secondary_gold": "#D4AF37",
+    "secondary_gold_light": "#F3E5AB",
+    "secondary_gold_dark": "#997A15",
+    "accent_green": "#22C55E",
+    "accent_green_dark": "#16A34A",
+    "accent_green_light": "#DCFCE7",
+    "background_cream": "#FDFBF7",
+    "background_cream_darker": "#F4EFE6",
+    "surface_white": "#FFFFFF",
+    "text_dark": "#1A1A1A",
+    "text_muted": "#525252",
+    "border_subtle": "#E7DFD5",
+    "accent": "#8B0000",
+    "on_accent": "#FFFFFF",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#FDFBF7",
+        "on_bg": "#1A1A1A",
+        "on_bg_muted": "#525252",
+        "roles": {
+          "link": "#8B0000",
+          "error": "#B91C1C",
+          "success": "#15803D",
+          "gold_accent": "#997A15"
+        }
+      },
+      {
+        "name": "card_white",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#1A1A1A",
+        "on_bg_muted": "#525252",
+        "roles": {
+          "link": "#8B0000",
+          "error": "#B91C1C",
+          "success": "#15803D"
+        }
+      },
+      {
+        "name": "utility_bar_maroon",
+        "kind": "solid",
+        "bg": "#5A0000",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#F3E5AB",
+        "roles": {
+          "phone_highlight": "#F3E5AB",
+          "whatsapp_badge": "#22C55E"
+        }
+      },
+      {
+        "name": "header_white",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#1A1A1A",
+        "on_bg_muted": "#525252",
+        "roles": {
+          "active_link": "#8B0000",
+          "gold_border": "#D4AF37"
+        }
+      },
+      {
+        "name": "hero",
+        "kind": "image",
+        "contrast_against": "#1F0404",
+        "guarantee": "scrim: linear-gradient(135deg, rgba(90,0,0,0.85) 0%, rgba(139,0,0,0.72) 50%, rgba(30,5,5,0.80) 100%)",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#F3E5AB",
+        "roles": {
+          "link": "#F3E5AB",
+          "error": "#FCA5A5",
+          "success": "#86EFAC"
+        }
+      },
+      {
+        "name": "whatsapp_banner",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#1A1A1A",
+        "on_bg_muted": "#525252",
+        "roles": {
+          "button_bg": "#22C55E",
+          "button_text": "#FFFFFF",
+          "icon": "#16A34A"
+        }
+      },
+      {
+        "name": "category_card_cream",
+        "kind": "solid",
+        "bg": "#F4EFE6",
+        "on_bg": "#1A1A1A",
+        "on_bg_muted": "#525252",
+        "roles": {
+          "maroon_icon": "#8B0000",
+          "maroon_hover": "#5A0000"
+        }
+      },
+      {
+        "name": "footer_maroon",
+        "kind": "solid",
+        "bg": "#5A0000",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#E5D5C5",
+        "roles": {
+          "gold_heading": "#D4AF37",
+          "gold_link": "#F3E5AB",
+          "divider": "#8B0000"
+        }
+      },
+      {
+        "name": "admin_sidebar",
+        "kind": "solid",
+        "bg": "#1E0505",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#D4AF37",
+        "roles": {
+          "active_nav": "#8B0000",
+          "active_text": "#FFFFFF",
+          "badge": "#D4AF37"
+        }
+      },
+      {
+        "name": "admin_panel_content",
+        "kind": "solid",
+        "bg": "#F8F6F0",
+        "on_bg": "#1A1A1A",
+        "on_bg_muted": "#525252",
+        "roles": {
+          "primary_btn": "#8B0000",
+          "secondary_btn": "#D4AF37"
+        }
+      }
+    ]
+  },
+  "entry_surfaces": {
+    "/": "editorial heritage hero with deep maroon photo scrim, floating white property search engine card + high-conversion WhatsApp property group CTA card, followed by cream category pill grid and curated featured property cards",
+    "/properties": "warm cream background with left-aligned maroon serif header, sticky white faceted filter card (category, status, budget range, bedrooms, city search), and responsive 3-column white property card grid with image badges",
+    "/properties/:id": "split luxury property showcase with multi-photo gallery & thumbnail carousel on left, and sticky gold-accented contact/enquiry & WhatsApp booking panel on right",
+    "/contact": "two prominent white heritage cards on warm cream canvas — left 'Get in Touch' with click-to-call maroon button, green WhatsApp direct chat, and service area map; right 'Send Us a Message' form",
+    "/admin": "dedicated minimal clean admin login screen centered on warm cream backdrop with Shubh Lakshmi lotus crest, email & password fields, error toasts, and maroon submit button (no public links to this route)"
+  },
+  "layout_and_navigation": {
+    "public_structure": {
+      "utility_top_bar": {
+        "bg": "bg-[#5A0000] text-white py-2 px-4 text-xs sm:text-sm font-medium border-b border-[#8B0000]/60",
+        "items": [
+          "Main Phone: +91 98765 43210 (with phone icon & click-to-call)",
+          "Emergency: +91 98765 43211",
+          "Email: contact@shubhlakshmiproperties.com",
+          "WhatsApp Group Link with quick pulse pill"
+        ]
+      },
+      "header_navbar": {
+        "bg": "sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E7DFD5] shadow-xs",
+        "left": "Logo with sacred lotus icon + 'Shubh Lakshmi Properties' text in Playfair Display serif",
+        "nav_links": [
+          {"label": "Home", "path": "/"},
+          {"label": "All Properties", "path": "/properties"},
+          {"label": "Houses", "path": "/properties?type=House"},
+          {"label": "Plots", "path": "/properties?type=Plot"},
+          {"label": "Rentals", "path": "/properties?type=Rental"},
+          {"label": "Commercial", "path": "/properties?type=Commercial"},
+          {"label": "Contact", "path": "/contact"}
+        ],
+        "right_cta": "Green WhatsApp Group button or Maroon 'Enquire Now' CTA (Note: Admin/Login button is completely omitted from public nav as per requirements)",
+        "mobile_nav": "Slide-in sheet or expandable drawer with clean accordion for property categories and direct WhatsApp/Phone call triggers."
+      },
+      "footer": {
+        "bg": "bg-[#5A0000] text-white pt-16 pb-8 border-t-4 border-[#D4AF37]",
+        "columns": [
+          {"title": "Shubh Lakshmi Properties", "content": "About paragraph, lotus emblem, RERA assurance note, and social links"},
+          {"title": "Quick Categories", "links": ["Houses & Villas", "Residential Plots", "Commercial Spaces", "Rental Properties", "Featured Projects"]},
+          {"title": "Prime Locations", "links": ["Gurugram & Golf Course Road", "Delhi NCR & South Delhi", "Noida Expressway", "Vrindavan & Holy Corridors", "Dehradun Hill Residences"]},
+          {"title": "Contact & Support", "content": "Address, main phone, emergency helpline, WhatsApp group link, operational hours"}
+        ],
+        "bottom_bar": "Centered copyright '© 2026 Shubh Lakshmi Properties. All rights reserved.' with subtle gold divider."
+      }
+    },
+    "admin_structure": {
+      "concept": "Conventional, simple, professional, form-based administration panel (NOT a desktop/Windows OS simulator). Clean sidebar + top header + standard CRUD forms and responsive data tables.",
+      "sidebar_nav": [
+        {"icon": "Building2", "label": "Properties", "path": "/admin/properties"},
+        {"icon": "PlusCircle", "label": "Add New Property", "path": "/admin/properties/new"},
+        {"icon": "MessageSquare", "label": "Enquiries & Leads", "path": "/admin/enquiries"},
+        {"icon": "Layers", "label": "Property Categories", "path": "/admin/categories"},
+        {"icon": "Settings", "label": "Site Content & Branding", "path": "/admin/settings"},
+        {"icon": "Users", "label": "Admin Accounts", "path": "/admin/accounts"}
+      ],
+      "mobile_admin": "Collapsible sheet drawer sidebar on mobile/tablet viewports; standard table cards with horizontal scroll or stackable list items."
+    }
+  },
+  "component_design_specs": {
+    "property_card": {
+      "container": "bg-white rounded-xl border border-[#E7DFD5] overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full",
+      "image_wrapper": "relative h-56 w-full overflow-hidden bg-[#F4EFE6]",
+      "badges": [
+        "Category Pill (Top Left): bg-[#8B0000] text-white text-xs font-semibold px-2.5 py-1 rounded-md shadow-xs",
+        "Status Pill (Top Right): bg-[#D4AF37] text-[#1E0505] text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider",
+        "Price Tag (Bottom Left over image or Card Header): text-xl font-bold text-[#8B0000] font-sans"
+      ],
+      "body": "p-5 flex-1 flex flex-col justify-between",
+      "specs_row": "flex items-center gap-4 text-xs text-[#525252] py-2 border-y border-[#F4EFE6] my-3",
+      "actions": "flex items-center gap-2 mt-auto pt-3"
+    },
+    "search_engine_hero_card": {
+      "container": "bg-white/98 backdrop-blur-md rounded-2xl p-6 shadow-2xl border border-[#E7DFD5] max-w-4xl mx-auto -mt-12 relative z-20",
+      "fields": [
+        "Location / Keyword Search Input with MapPin icon",
+        "Property Type Select (All, House, Plot, Rental, Commercial)",
+        "Price Range / Budget Select (Under ₹50L, ₹50L - ₹1Cr, ₹1Cr - ₹3Cr, ₹3Cr - ₹10Cr, ₹10Cr+)",
+        "Bedrooms / Configuration Filter (1 BHK, 2 BHK, 3 BHK, 4+ BHK, Open Plot)",
+        "Search CTA Button: bg-[#8B0000] hover:bg-[#5A0000] text-white font-semibold py-3 px-8 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all"
+      ]
+    },
+    "whatsapp_community_card": {
+      "container": "bg-white rounded-xl p-5 shadow-md border-2 border-[#22C55E]/30 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto my-6 hover:border-[#22C55E] transition-all",
+      "icon_badge": "w-12 h-12 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0",
+      "content": "Title: 'Join our Official WhatsApp Property Group' / Subtitle: 'Get instant daily updates, off-market deals & hot investment alerts before anyone else'",
+      "cta": "bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold py-2.5 px-6 rounded-lg flex items-center gap-2 shrink-0 shadow-sm"
+    },
+    "category_browse_cards": {
+      "grid": "grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 my-10",
+      "card": "bg-[#F4EFE6] hover:bg-white rounded-xl p-6 text-center border border-[#E7DFD5] hover:border-[#D4AF37] hover:shadow-lg transition-all duration-300 group cursor-pointer",
+      "icon": "w-14 h-14 mx-auto rounded-full bg-white group-hover:bg-[#8B0000] text-[#8B0000] group-hover:text-[#D4AF37] flex items-center justify-center mb-3 shadow-xs transition-colors",
+      "types": [
+        {"name": "Houses & Villas", "icon": "Home", "count": "Luxury Independent Houses & Builder Floors"},
+        {"name": "Plots & Land", "icon": "MapPin", "count": "Freehold Residential & Industrial Land"},
+        {"name": "Rentals", "icon": "Building", "count": "Furnished Apartments & Corporate Leases"},
+        {"name": "Commercial", "icon": "Landmark", "count": "Office Spaces, Retail Shops & SCOs"}
+      ]
+    },
+    "property_management_form": {
+      "container": "bg-white rounded-xl p-6 md:p-8 border border-[#E7DFD5] shadow-xs max-w-5xl mx-auto",
+      "sections": [
+        "Basic Info (Title, Category, Status [Available/Sold/Rented/Under Offer], Price, Price Prefix/Suffix [e.g. ₹ / Negotiable / Per Sq.Yd])",
+        "Location Details (Address, City, State, Pincode, Landmark, Google Maps Embed URL or Coordinates)",
+        "Specifications & Dynamic Attributes (Bedrooms, Bathrooms, Area in Sq.Ft/Sq.Yards, Carpet Area, Furnishing, Floor No, Total Floors, Parking, Facing, Ownership [Freehold/Leasehold])",
+        "Dynamic Field Logic: Automatically hide/make optional Bedroom & Bathroom fields when Category is 'Plot' or 'Land'",
+        "Media & Image Manager: Multi-file upload, Drag & drop zone, image preview grid with drag-ordering, 'Set as Cover' indicator badge, Alt text field per image, remove image confirmation",
+        "Features & Amenities Checklist (e.g., Gated Society, 24x7 Security, Park Facing, Swimming Pool, Power Backup, Gym, Clubhouse, Vastu Compliant)",
+        "Contact Person & Direct WhatsApp Lead Assignment",
+        "Action Buttons: 'Save Property' (Maroon) and 'Cancel / Return' (Outline/Ghost)"
+      ]
+    },
+    "site_content_editor": {
+      "container": "bg-white rounded-xl p-6 border border-[#E7DFD5] shadow-xs",
+      "tabs": [
+        {"id": "general", "label": "Brand & Contact Info (Phones, Emails, WhatsApp, Address, Timings)"},
+        {"id": "homepage", "label": "Hero Section (Headings, Subtitles, Background Photos, CTA Links)"},
+        {"id": "categories", "label": "Categories & Category Images"},
+        {"id": "contact_page", "label": "Contact Page Details & Map"},
+        {"id": "footer_seo", "label": "Footer Copy, Social Links & Meta Tags"}
+      ]
+    }
+  },
+  "image_urls": {
+    "brand_logo": {
+      "url": "https://images.unsplash.com/photo-1616263149842-0277b1c927a8?auto=format&fit=crop&w=400&q=80",
+      "description": "Sacred Golden Lotus / Auspicious Heritage Real Estate Emblem representing Shubh Lakshmi"
+    },
+    "hero_backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Grand luxury modern white and stone villa exterior with pristine illumination"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1748063578185-3d68121b11ff?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Contemporary multi-story architectural mansion at twilight"
+      }
+    ],
+    "property_catalog": {
+      "houses_and_villas": [
+        {
+          "url": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "title": "Ultra-Luxury 4 BHK Smart Villa",
+          "location": "Golf Course Extension Road, Gurugram",
+          "price": "₹4.75 Cr"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "title": "Modern 3-Story Designer Bungalow",
+          "location": "Sushant Lok 1, Gurugram",
+          "price": "₹3.20 Cr"
+        },
+        {
+          "url": "https://images.pexels.com/photos/7031406/pexels-photo-7031406.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "title": "Contemporary Stone Facade Cottage Villa",
+          "location": "Rajpur Road, Dehradun",
+          "price": "₹2.45 Cr"
+        },
+        {
+          "url": "https://images.pexels.com/photos/30211366/pexels-photo-30211366.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "title": "Minimalist White Courtyard Residence",
+          "location": "Sector 15, Noida",
+          "price": "₹1.85 Cr"
+        }
+      ],
+      "commercial_spaces": [
+        {
+          "url": "https://images.unsplash.com/photo-1462396240927-52058a6a84ec?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "title": "Grade-A Corporate Tower Floor",
+          "location": "Cyber City Phase 2, Gurugram",
+          "price": "₹8.50 Cr"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1621831337128-35676ca30868?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "title": "Prime Glass-Front Retail Showroom",
+          "location": "Sector 62, Noida",
+          "price": "₹3.80 Cr"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "title": "High-Street SCO Commercial Plot",
+          "location": "Sohna Road, Gurugram",
+          "price": "₹5.10 Cr"
+        }
+      ],
+      "plots_and_land": [
+        {
+          "url": "https://images.pexels.com/photos/15422584/pexels-photo-15422584.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "title": "Freehold Gated Residential Plot (300 Sq.Yd)",
+          "location": "NH-8 Corridors, Manesar",
+          "price": "₹95 Lakh"
+        },
+        {
+          "url": "https://images.pexels.com/photos/9289801/pexels-photo-9289801.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "title": "Holy Corridor Ashrama Land Plot (500 Sq.Yd)",
+          "location": "Chhatikara Road, Vrindavan",
+          "price": "₹1.25 Cr"
+        }
+      ]
+    }
+  },
+  "motion_and_interactions": {
+    "library": "motion/react",
+    "guidelines": [
+      "Subtle entrance animations: opacity 0 -> 1 with translateY(12px -> 0px) staggered by 0.08s for property card grids.",
+      "Card hover effects: transform hover:-translate-y-1 with shadow elevation transition (transition: transform 0.25s ease, box-shadow 0.25s ease).",
+      "WhatsApp button pulse: gentle CSS keyframe scale pulse on the WhatsApp floating pill or card highlight.",
+      "Filter change transitions: smoothly animate property list updates without jarring flashes.",
+      "Respect prefers-reduced-motion media queries across all animations."
+    ]
+  },
+  "accessibility_and_testing": {
+    "contrast_compliance": "All normal text exceeds WCAG AA 4.5:1 ratio against solid cream (#FDFBF7) or white (#FFFFFF) backgrounds. Utility top bar text is pure white on #5A0000 (10.2:1 ratio). Footer text is white/gold on #5A0000.",
+    "testing_attributes": [
+      "All interactive elements MUST have data-testid in kebab-case, e.g.:",
+      "data-testid=\"nav-link-home\"",
+      "data-testid=\"nav-link-properties\"",
+      "data-testid=\"nav-link-contact\"",
+      "data-testid=\"hero-search-location-input\"",
+      "data-testid=\"hero-search-type-select\"",
+      "data-testid=\"hero-search-submit-button\"",
+      "data-testid=\"whatsapp-group-join-button\"",
+      "data-testid=\"filter-category-select\"",
+      "data-testid=\"filter-status-select\"",
+      "data-testid=\"filter-price-min-input\"",
+      "data-testid=\"filter-price-max-input\"",
+      "data-testid=\"filter-apply-button\"",
+      "data-testid=\"property-card-{id}\"",
+      "data-testid=\"property-enquiry-form\"",
+      "data-testid=\"contact-submit-button\"",
+      "data-testid=\"admin-login-email-input\"",
+      "data-testid=\"admin-login-password-input\"",
+      "data-testid=\"admin-login-submit-button\"",
+      "data-testid=\"admin-add-property-button\"",
+      "data-testid=\"admin-save-property-button\"",
+      "data-testid=\"admin-save-settings-button\""
+    ]
+  },
+  "instructions_to_main_agent": [
+    "REBUILD GOAL: Reconstruct Shubh Lakshmi Properties as a fullstack production-grade real estate platform using Vite+React 19 frontend and FastAPI+MongoDB backend.",
+    "PRESERVE VISUAL IDENTITY: Strict adherence to extracted brand facts: Maroon (#8B0000 / #5A0000), Gold (#D4AF37), Cream background (#FDFBF7), White cards, Playfair Display serif headings and Manrope sans-serif body.",
+    "AUTHENTICATION RULE: Admin login lives EXCLUSIVELY at route `/admin`. Completely REMOVE any 'Admin' or 'Login' buttons from the public header/footer/navigation. Unauthenticated visit to `/admin` shows only a clean, centered login form. Authenticated admin is redirected to the protected management panel.",
+    "ADMIN INTERFACE PRINCIPLE: Conventional, form-based, mobile-responsive management panel. Use simple tabs/tables/forms for: Properties CRUD, Image management (multi-upload, cover selector, alt tags), Enquiries Inbox, Categories manager, and Fully Editable Website Content (phone numbers, WhatsApp links, hero copy, banners, footer).",
+    "DYNAMIC FORM LOGIC: When creating/editing a property, if Category is 'Plot' or 'Land', dynamically make Bedroom and Bathroom fields non-mandatory / hidden, but emphasize Plot Area (Sq. Yards / Sq. Meters) and Facing / Dimensions.",
+    "INDIAN REAL ESTATE LOCALE: Format pricing naturally (e.g. ₹95 Lakh, ₹2.45 Cr or exact comma formats ₹2,45,00,000), support phone click-to-call (+91 format), and highlight WhatsApp Property Group join links prominently.",
+    "BACKEND INTEGRATION: Implement Pydantic models and motor async queries in FastAPI for `/api/properties`, `/api/enquiries`, `/api/content`, `/api/categories`, and `/api/auth/login`. Provide idempotent `backend/seed.py` with 8+ rich property records and initial site content.",
+    "FALLBACK RESILIENCE: Never let a network failure render a blank screen. Render the full page shell with fallback mock data or polite empty/skeleton states if the backend is initializing."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) where appropriate.",
+    "You MUST NOT apply universal transition (e.g. `transition: all`). This breaks CSS transforms. Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container, i.e., no app-wide `text-align: center` rule in the CSS entry.",
+    "Always use modern button styles with crisp hover micro-interactions and colors relevant to the heritage luxury real estate style.",
+    "NEVER use AI assistant emoji characters like 🤖🧠💭💡🔮🎯 for icons. Use lucide-react or simple-icons.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "All interactive elements MUST have data-testid attributes for automated test stability."
+  ]
+}

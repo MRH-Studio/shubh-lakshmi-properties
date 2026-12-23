@@ -1,60 +1,107 @@
-name: Build and deploy Shubh Lakshmi Properties
+name: Build and Deploy (Docker, self-hosted)
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      action:
+        description: "deploy = build + test + deploy; restart = restart the running container only"
+        type: choice
+        options: [deploy, restart]
+        default: deploy
 
+# One deployment at a time; a newer push waits rather than racing the running one.
 concurrency:
-  group: shubh-lakshmi-project-3
+  group: shubh-lakshmi-project-3-deploy
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
+# Non-secret runtime configuration (safe to keep in git).
+env:
+  IMAGE_NAME: shubh-lakshmi-web
+  CONTAINER_NAME: shubh-lakshmi-web
+  HOST_PORT: "3001"
+  STORAGE_DIR: /home/mrh123/data/Project-3
+  COOKIE_SECURE: auto
+  SESSION_IDLE_HOURS: "12"
+  SESSION_ABSOLUTE_DAYS: "7"
+  LOG_TO_FILE: "true"
+  SEED_SAMPLE_PROPERTIES: "false"
+  DOCKER_BUILDKIT: "1"
+
 jobs:
-  build-and-deploy:
+  build-test-deploy:
+    if: github.event_name == 'push' || inputs.action == 'deploy'
     runs-on: self-hosted
-    environment: production
-    timeout-minutes: 30
-    env:
-      MONGODB_URI: ${{ secrets.MONGODB_URI }}
-      COOKIE_SECRET: ${{ secrets.COOKIE_SECRET }}
-      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
-      ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
-      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-      PUBLIC_URL: ${{ secrets.PUBLIC_URL }}
-      PORT: ${{ secrets.PORT }}
-      STORAGE_ROOT: /home/mrh123/data/Project-3
-      STORAGE_LIMIT_BYTES: "5000000000"
+    timeout-minutes: 40
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Validate and test
-        run: npm run check
-
-      - name: Stop previous PM2 deployment
-        run: bash scripts/stop-old-pm2.sh
-
-      - name: Verify requested port is available
+      - name: Pre-flight
         run: |
-          node -e "const net=require('node:net');const s=net.createServer();s.once('error',e=>{console.error(e.message);process.exit(1)});s.listen(Number(process.env.PORT),'0.0.0.0',()=>{console.log('Port '+process.env.PORT+' is available');s.close()})"
+          docker version --format 'Docker {{.Server.Version}}'
+          test -d "$STORAGE_DIR" || { echo "::error::$STORAGE_DIR missing"; exit 1; }
 
-      - name: Create Project-3 directory
-        run: CREATE_ONLY=1 bash scripts/deploy.sh
+      - name: Backend tests (Docker stage)
+        run: docker build --target backend-test -t "$IMAGE_NAME:test" .
 
-      - name: Deploy to authorized Project-3 directory
-        run: bash scripts/deploy.sh
-
-      - name: Report deployment status
+      - name: Build production image (frontend typecheck + build included)
         run: |
-          echo "Deployment completed for Project-3"
-          echo "Application health and database connectivity were verified"
+          TAG="${GITHUB_SHA::12}"
+          docker build --target runtime -t "$IMAGE_NAME:$TAG" .
+          echo "IMAGE=$IMAGE_NAME:$TAG" >> "$GITHUB_ENV"
+          docker rmi "$IMAGE_NAME:test" >/dev/null 2>&1 || true
+
+      # Secrets are injected into the container at runtime only (docker run -e NAME).
+      - name: Deploy container
+        env:
+          MONGO_URL: ${{ secrets.MONGO_URL }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+          CORS_ORIGINS: ${{ secrets.CORS_ORIGINS }}
+          APP_URL: ${{ secrets.APP_URL }}
+          BUSINESS_EMAIL: ${{ secrets.BUSINESS_EMAIL }}
+          EMERGENT_EMAIL_KEY: ${{ secrets.EMERGENT_EMAIL_KEY }}
+          INTEGRATION_PROXY_URL: ${{ secrets.INTEGRATION_PROXY_URL }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: bash deploy/docker-deploy.sh "$IMAGE"
+
+      - name: Health check (application + database + storage)
+        run: |
+          URL="http://127.0.0.1:$HOST_PORT"
+          curl -fsS "$URL/api/health" -o /tmp/slp-health.json
+          cat /tmp/slp-health.json; echo
+          grep -q '"status":"ok"' /tmp/slp-health.json || { echo "::error::health not ok"; exit 1; }
+          grep -q '"db":true' /tmp/slp-health.json || { echo "::error::database not reachable"; exit 1; }
+          curl -fsS "$URL/" -o /dev/null && echo "frontend served"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/api/admin/properties")
+          [ "$code" = "401" ] && echo "admin API protected (401)" || { echo "::error::admin API returned $code"; exit 1; }
+          echo "restart policy: $(docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' "$CONTAINER_NAME")"
+
+      - name: Persistent storage verification
+        run: docker exec "$CONTAINER_NAME" python /srv/deploy/storage_check.py --root "$STORAGE_DIR"
+
+      - name: Deployment status
+        if: always()
+        run: |
+          echo "## Deployment ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: ${GITHUB_SHA::12}" >> "$GITHUB_STEP_SUMMARY"
+          docker ps --filter "name=^${CONTAINER_NAME}$" --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}' >> "$GITHUB_STEP_SUMMARY" 2>&1 || true
+
+  # Manual restart: Actions -> this workflow -> Run workflow -> restart.
+  # The container keeps its injected environment, so no secrets are needed here.
+  restart:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'restart'
+    runs-on: self-hosted
+    timeout-minutes: 5
+    steps:
+      - name: Restart container
+        run: |
+          docker restart "$CONTAINER_NAME"
+          for i in $(seq 30); do curl -fsS "http://127.0.0.1:$HOST_PORT/api/health" | grep -q '"status":"ok"' && { echo healthy; exit 0; }; sleep 2; done
+          echo "::error::container not healthy after restart"; docker logs --tail 20 "$CONTAINER_NAME"; exit 1
