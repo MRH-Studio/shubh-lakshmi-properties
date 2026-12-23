@@ -36,7 +36,7 @@ jobs:
   build-test-deploy:
     if: github.event_name == 'push' || inputs.action == 'deploy'
     runs-on: self-hosted
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - name: Checkout
         uses: actions/checkout@v4
